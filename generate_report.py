@@ -9,6 +9,7 @@ Meant to run once per trading day via cron, after the close, once Project
 #31's trade journal has settled the day's fills.
 """
 import argparse
+import os
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
@@ -37,7 +38,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--date", help="YYYY-MM-DD (ET); defaults to today")
     parser.add_argument("--email", action="store_true", help="also send via email if SMTP is configured")
-    parser.add_argument("--out", help="PDF output path; defaults to report_<date>.pdf")
+    parser.add_argument("--out", help="PDF output path; defaults to out/report_<date>.pdf")
     args = parser.parse_args()
 
     result = generate(args.date)
@@ -49,7 +50,8 @@ def main():
           f"Win rate {report['win_rate']:.1f}%" if report["win_rate"] is not None else
           f"{report['trade_count']} trade(s) | P&L ${report['total_pnl']:+,.2f} | Win rate n/a")
 
-    out_path = args.out or f"report_{trading_date}.pdf"
+    out_path = args.out or os.path.join("out", f"report_{trading_date}.pdf")
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     with open(out_path, "wb") as f:
         f.write(result["pdf_bytes"])
     print(f"Saved {out_path}")

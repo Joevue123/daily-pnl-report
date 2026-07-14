@@ -23,8 +23,8 @@ Dockerfile for the exact apt packages if installing outside Docker.
 ```bash
 docker build -t daily-pnl-report .
 
-docker run --rm --network spx-scanner_default --env-file .env -v $(pwd)/out:/app daily-pnl-report
-docker run --rm --network spx-scanner_default --env-file .env -v $(pwd)/out:/app daily-pnl-report \
+docker run --rm --network spx-scanner_default --env-file .env -v $(pwd)/out:/app/out daily-pnl-report
+docker run --rm --network spx-scanner_default --env-file .env -v $(pwd)/out:/app/out daily-pnl-report \
   --date 2026-07-10 --email
 ```
 
@@ -40,7 +40,7 @@ Defaults to today (ET). `--email` sends the same PDF as an attachment if `EMAIL_
 ## Scheduling
 
 ```cron
-0 22 * * 1-5 cd /path/to/daily-pnl-report && docker run --rm --network spx-scanner_default --env-file .env -v $(pwd)/out:/app daily-pnl-report --email >> /var/log/daily-pnl-report.log 2>&1
+0 22 * * 1-5 cd /path/to/daily-pnl-report && docker run --rm --network spx-scanner_default --env-file .env -v $(pwd)/out:/app/out daily-pnl-report --email >> /var/log/daily-pnl-report.log 2>&1
 ```
 Run after the close, once Project #31's trade journal has settled the day's exits.
 
