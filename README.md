@@ -40,7 +40,7 @@ Defaults to today (ET). `--email` sends the same PDF as an attachment if `EMAIL_
 ## Scheduling
 
 ```cron
-0 22 * * 1-5 cd /path/to/daily-pnl-report && docker run --rm --network spx-scanner_default --env-file .env -v $(pwd)/out:/app/out daily-pnl-report --email >> /var/log/daily-pnl-report.log 2>&1
+0 22 * * 1-5 cd /path/to/daily-pnl-report && docker run --rm --network spx-scanner_default --env-file .env -v $(pwd)/out:/app/out daily-pnl-report --email >> /path/to/daily-pnl-report/cron.log 2>&1
 ```
 Run after the close, once Project #31's trade journal has settled the day's exits.
 
